@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>ED EOSINT — философия кода и OSINT</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #05080f;
+            font-family: 'Inter', 'Segoe UI', system-ui, -apple-system, sans-serif;
+            color: #eef2ff;
+            line-height: 1.5;
+        }
+
+        /* тёмный градиент */
+        .bg {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle at 10% 20%, #0a1020, #020408);
+            z-index: -1;
+        }
+
+        .container {
+            max-width: 1100px;
+            margin: 0 auto;
+            padding: 2rem 1.5rem;
+        }
+
+        /* переключатель языков */
+        .lang-switch {
+            display: flex;
+            justify-content: flex-end;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .lang-btn {
+            background: #1e243b;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 40px;
+            color: #ccd6f0;
+            font-weight: 600;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .lang-btn.active {
+            background: #dc3e2a;
+            color: white;
+            box-shadow: 0 0 10px #dc3e2a80;
+        }
+
+        .lang-block {
+            display: none;
+            animation: fade 0.3s ease;
+        }
+
+        .lang-block.active-lang {
+            display: block;
+        }
+
+        @keyframes fade {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        /* карточки */
+        .card {
+            background: rgba(12, 18, 30, 0.75);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255,255,255,0.06);
+            border-radius: 2rem;
+            padding: 2rem;
+            margin: 1.8rem 0;
+            transition: 0.2s;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #fff, #ffb347, #ff5a3a);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.02em;
+        }
+
+        .badge {
+            background: #dc3e2a30;
+            border: 1px solid #dc3e2a;
+            display: inline-block;
+            padding: 0.2rem 1rem;
+            border-radius: 40px;
+            font-size: 0.7rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+        }
+
+        .philosophy-quote {
+            background: #0f1428;
+            border-left: 6px solid #dc3e2a;
+            padding: 1.5rem;
+            border-radius: 1.5rem;
+            margin: 1.5rem 0;
+            font-style: normal;
+            font-weight: 500;
+        }
+
+        .telegram-giant {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: #1f2a48;
+            padding: 1rem 2rem;
+            border-radius: 60px;
+            font-weight: 800;
+            font-size: 1.2rem;
+            text-decoration: none;
+            color: white;
+            margin: 0.5rem 0;
+            border: 1px solid #dc3e2a;
+            transition: 0.2s;
+        }
+
+        .telegram-giant:hover {
+            background: #dc3e2a;
+            transform: scale(1.02);
+            box-shadow: 0 0 16px #dc3e2a;
+        }
+
+        .direction-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.7rem;
+            margin: 1rem 0;
+        }
+        .direction-list span {
+            background: #0f1424;
+            padding: 0.4rem 1.2rem;
+            border-radius: 40px;
+            font-size: 0.85rem;
+            border: 1px solid #2a2f50;
+        }
+
+        footer {
+            text-align: center;
+            margin-top: 3rem;
+            font-size: 0.7rem;
+            opacity: 0.5;
+        }
+
+        @media (max-width: 680px) {
+            h1 { font-size: 2.2rem; }
+            .card { padding: 1.3rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="bg"></div>
+<div class="container">
+    <div class="lang-switch">
+        <button class="lang-btn active" data-lang="ru">🇷🇺 Русский</button>
+        <button class="lang-btn" data-lang="am">🇦🇲 Հայերեն</button>
+    </div>
+
+    <!-- ============= РУССКАЯ ВЕРСИЯ (полная философия) ============= -->
+    <div id="lang-ru" class="lang-block active-lang">
+        <div class="badge">⚡ НОВОЕ СООБЩЕСТВО — НОВАЯ ФИЛОСОФИЯ ⚡</div>
+        <h1>ED EOSINT</h1>
+        <p style="font-size: 1.2rem; margin-bottom: 0.5rem;">код · OSINT · игры · инженерия</p>
+
+        <!-- ГЛАВНЫЙ ФИЛОСОФСКИЙ БЛОК -->
+        <div class="card">
+            <h2>🔴 Почему идти к нам, если есть «крупные»?</h2>
+            <div class="philosophy-quote">
+                <p>💭 <strong>В больших сообществах ты — ноль.</strong> Твой голос тонет, идеи никто не замечает, ты просто «ещё один участник».<br><br>
+                <strong>Мы начинаем с нуля.</strong> И это наш главный актив. Здесь <strong>каждый человек на счету</strong>. Ты не будешь ждать годами, чтобы стать своим. Ты поможешь строить то, что через год назовут «старой школой».<br><br>
+                🧠 <strong>Армянский драйв + русская инженерия</strong> — уникальное сочетание. Такого нет больше нигде.<br><br>
+                🎯 Мы не обещаем лёгких денег. Мы обещаем: <strong>риск, свободу и реальную власть над проектом</strong>. Если ты устал быть безымянным в толпе — это твой шанс.</p>
+            </div>
+            <p><strong>ED EOSINT — это место, где:</strong></p>
+            <ul style="margin-left: 1.5rem; margin-top: 0.5rem;">
+                <li>✅ твой код заметят сразу</li>
+                <li>✅ OSINT и геймдев идут рука об руку</li>
+                <li>✅ нет сотен людей — только сильное ядро</li>
+                <li>✅ мы строим будущее, а не догоняем других</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <h2>🧠 Что мы делаем на самом деле?</h2>
+            <div class="direction-list">
+                <span>🐍 Python / Go / C++</span>
+                <span>🕵️ OSINT (разведка по данным)</span>
+                <span>🎮 GameDev (Unity / Godot)</span>
+                <span>🤖 Парсинг + автоматизация</span>
+                <span>📊 Анализ данных</span>
+                <span>🔐 Реверс-инжиниринг</span>
+                <span>🧠 Бэкенд / API</span>
+            </div>
+            <p>Игры — лишь вершина. Под ними — мощная инженерная база: сбор данных, аналитика, безопасность.</p>
+        </div>
+
+        <div class="card">
+            <h2>✋ Как стать частью ядра?</h2>
+            <p><strong>Никаких ботов, форм и автоматического доступа.</strong> Только личное знакомство.</p>
+            <a href="https://t.me/xacket" target="_blank" class="telegram-giant">📩 @xacket — написать основателю</a>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">⚠️ Когда напишешь — расскажи честно: кто ты, чем увлекаешься (код / OSINT / игры / аналитика). Основатель читает каждого.</p>
+        </div>
+
+        <div class="card">
+            <h2>🇦🇲 Для армянской аудитории</h2>
+            <p>Мы целенаправленно собираем армянских разработчиков и аналитиков. Двуязычный сайт — только начало. Внутри — уважение, вменяемый технический трек и никакого хаоса.</p>
+        </div>
+        <footer>ED EOSINT — начато с нуля. Без пафоса, без вранья, без сотен мертвых душ. Присоединиться → @xacket</footer>
+    </div>
+
+    <!-- ============= АРМЯНСКАЯ ВЕРСИЯ ============= -->
+    <div id="lang-am" class="lang-block">
+        <div class="badge">⚡ ՆՈՐ ՀԱՄԱՅՆՔ — ՆՈՐ ՓԻԼԻՍՈՓԱՅՈՒԹՅՈՒՆ ⚡</div>
+        <h1>ED EOSINT</h1>
+        <p style="font-size: 1.2rem;">կոդ · OSINT · խաղեր · ինժիներիա</p>
+
+        <div class="card">
+            <h2>🔴 Ինչու՞ գալ մեզ, եթե կան «խոշոր» համայնքներ</h2>
+            <div class="philosophy-quote">
+                <p>💭 <strong>Մեծ համայնքներում դու զրո ես:</strong> Քո ձայնը խեղդվում է, գաղափարները չեն նկատվում, դու պարզապես «ևս մեկ մասնակից» ես։<br><br>
+                <strong>Մենք սկսում ենք զրոյից.</strong> Սա մեր գլխավոր առավելությունն է: Այստեղ <strong>յուրաքանչյուր մարդ կարևոր է</strong>: Պետք չէ տարիներ սպասել՝ քոնը դառնալու համար: Դու կօգնես կառուցել այն, ինչ մեկ տարի հետո կկոչվի «հին դպրոց»:<br><br>
+                🧠 <strong>Հայկական քշել + ռուսական ինժիներիա</strong> — ուրիշ տեղ չկա:<br><br>
+                🎯 Մենք հեշտ փող չենք խոստանում: Խոստանում ենք՝ <strong>ռիսկ, ազատություն և իրական իշխանություն նախագծի վրա</strong>: Եթե հոգնել ես ամբոխում անանուն լինելուց — սա քո հնարավորությունն է:</p>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>🧠 Իրականում ինչով ենք զբաղվում</h2>
+            <div class="direction-list">
+                <span>🐍 Python / Go / C++</span>
+                <span>🕵️ OSINT (հետախուզություն տվյալներից)</span>
+                <span>🎮 GameDev (Unity / Godot)</span>
+                <span>🤖 Պարսինգ + ավտոմատացում</span>
+                <span>📊 Տվյալների վերլուծություն</span>
+                <span>🔐 Reverse engineering</span>
+                <span>🧠 Բեքենդ / API</span>
+            </div>
+            <p>Խաղերը միայն գագաթն են: Նրանց տակ ուժեղ ինժեներական բազա է՝ տվյալների հավաքում, անալիտիկա, անվտանգություն:</p>
+        </div>
+
+        <div class="card">
+            <h2>✋ Ինչպե՞ս դառնալ միջուկի մաս</h2>
+            <p><strong>Ոչ մի բոտ, ձևաթուղթ կամ ավտոմատ մուտք:</strong> Միայն անձնական ծանոթություն:</p>
+            <a href="https://t.me/xacket" target="_blank" class="telegram-giant">📩 @xacket — գրել հիմնադրին</a>
+            <p style="margin-top: 1rem; font-size: 0.85rem;">⚠️ Երբ գրես, ազնվորեն պատմիր՝ ով ես, ինչով ես հետաքրքրվում (կոդ / OSINT / խաղեր / անալիտիկա): Հիմնադիրը կարդում է բոլորին:</p>
+        </div>
+
+        <div class="card">
+            <h2>🇦🇲 Հայ լսարանի համար</h2>
+            <p>Մենք նպատակաուղղված հավաքում ենք հայ ծրագրավորողների և վերլուծաբանների: Երկլեզու կայքը միայն սկիզբն է: Ներսում՝ հարգանք, խելացի տեխնիկական ուղի և առանց քաոսի:</p>
+        </div>
+        <footer>ED EOSINT — սկսված զրոյից: Առանց պաթոսի, առանց ստի, առանց հարյուրավոր մեռած հոգիների: Միանալ → @xacket</footer>
+    </div>
+</div>
+
+<script>
+    const ruBlock = document.getElementById('lang-ru');
+    const amBlock = document.getElementById('lang-am');
+    const btns = document.querySelectorAll('.lang-btn');
+
+    function setLanguage(lang) {
+        if (lang === 'ru') {
+            ruBlock.classList.add('active-lang');
+            amBlock.classList.remove('active-lang');
+        } else {
+            ruBlock.classList.remove('active-lang');
+            amBlock.classList.add('active-lang');
+        }
+        btns.forEach(btn => {
+            btn.classList.toggle('active', btn.dataset.lang === lang);
+        });
+    }
+    btns.forEach(btn => {
+        btn.addEventListener('click', () => setLanguage(btn.dataset.lang));
+    });
+</script>
+</body>
+</html>
